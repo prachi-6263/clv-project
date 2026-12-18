@@ -6,9 +6,12 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 import joblib
-
 import datetime
-df=pd.read_csv(r'data\orders.csv')
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
+df = pd.read_csv(BASE_DIR / "data" / "orders.csv")
 customers=df.groupby('customer_id')['order_id'].count().reset_index()
 customers=customers.rename(columns={'order_id':'count'})
 repeat_customer=customers[customers['count']>1]
