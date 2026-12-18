@@ -7,7 +7,6 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 import joblib
 import datetime
-<<<<<<< HEAD
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
