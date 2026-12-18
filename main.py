@@ -13,10 +13,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 
 df = pd.read_csv(BASE_DIR / "data" / "orders.csv")
-=======
 
-df=pd.read_csv('data\orders.csv')
->>>>>>> 99c0a8e05ca3a74eeda93feba859f6089b5887d8
 customers=df.groupby('customer_id')['order_id'].count().reset_index()
 customers=customers.rename(columns={'order_id':'count'})
 repeat_customer=customers[customers['count']>1]
